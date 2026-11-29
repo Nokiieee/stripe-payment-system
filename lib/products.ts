@@ -42,13 +42,18 @@ export async function getProducts(): Promise<Product[]> {
       description: product.description,
       priceId: price.id,
       amount: price.unit_amount,
-      formattedPrice: new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: price.currency,
-      }).format(price.unit_amount / 100),
+      formattedPrice: formatPrice(price.unit_amount, price.currency),
     });
   }
 
   // Cheapest first.
   return products.sort((a, b) => a.amount - b.amount);
+}
+
+// Turns Stripe's cents into text: formatPrice(1200, "usd") gives "$12.00".
+export function formatPrice(amountInCents: number, currency: string): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+  }).format(amountInCents / 100);
 }

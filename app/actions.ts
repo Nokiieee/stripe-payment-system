@@ -25,7 +25,9 @@ export async function createCheckoutSession(formData: FormData) {
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     line_items: [{ price: product.priceId, quantity: 1 }],
-    success_url: `${origin}/success`,
+    // Stripe replaces {CHECKOUT_SESSION_ID} with this payment's real ID,
+    // so the success page can look the payment up.
+    success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/`,
   });
 
