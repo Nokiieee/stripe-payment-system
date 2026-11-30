@@ -1,5 +1,6 @@
+import { io } from "next/cache";
 import Stripe from "stripe";
-import { formatPrice } from "@/lib/products";
+import { formatPrice } from "@/lib/format";
 import { stripe } from "@/lib/stripe";
 
 export type Order = {
@@ -14,6 +15,12 @@ export type Order = {
 // Not cached: every payment is different, and we want its live status.
 // Used by the success page (app/success/page.tsx) and the webhook (app/api/webhooks/stripe/route.ts).
 export async function getPaidOrder(sessionId: string): Promise<Order | null> {
+  // Tells Next.js that a live call to Stripe follows, so it never runs this
+  // while preparing pages ahead of time. Without it, Next.js stops on the
+  // Stripe library reading the clock (Date.now()). During a real request
+  // (a page visit or a webhook) it does nothing.
+  await io();
+
   let session: Stripe.Checkout.Session;
 
   try {
