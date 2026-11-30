@@ -15,12 +15,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **What counts as a feature:** something the app can do that it couldn't do before. Small fixes and tweaks don't get their own step. If a change makes an earlier step wrong, fix that step's text.
 - **Numbering:** steps go in order: `## Step 1: Authentication`, `## Step 2: ...`. Don't renumber earlier steps.
 - **Audience:** explain how *our* code works, in simple words. Don't explain general Next.js, React or web concepts unless they're needed to understand our code.
-- **Sections:** every step has these five sections, in this order:
+- **Sections:** every step has these six sections, in this order:
   1. **What was built**: what the app can do now, in a few sentences.
-  2. **What was installed**: each new package with its version from `package.json`, why we need it, and the exact command used to install it (e.g. `npm install stripe`). Write "Nothing new." if none.
-  3. **Setup outside the code**: accounts, dashboard settings, CLI logins, and environment variables. Give env var names and where to get the values, but never real keys or secrets. Write "None." if none.
-  4. **How to test it**: numbered steps someone can follow, with what they should see.
-  5. **Key concepts**: bullets. Each one ends with its file path from the project root in parentheses, like (/app/page.tsx).
+  2. **Files created**: each new file as `/path/from/root` with a one-line description of what it does. Then a "Changed:" list of existing files that were modified and what changed. Write "No new files." if none were created.
+  3. **What was installed**: each new package with its version from `package.json`, why we need it, and the exact command used to install it (e.g. `npm install stripe`). Write "Nothing new." if none.
+  4. **Setup outside the code**: accounts, dashboard settings, CLI logins, and environment variables. Give env var names and where to get the values, but never real keys or secrets. Write "None." if none.
+  5. **How to test it**: numbered steps someone can follow, with what they should see.
+  6. **Key concepts**: bullets. Each one ends with its file path from the project root in parentheses, like (/app/page.tsx).
 
 Template:
 
@@ -28,6 +29,14 @@ Template:
 ## Step N: Feature name
 
 ### What was built
+
+### Files created
+
+- `/path/to/new-file.ts`: what it does.
+
+Changed:
+
+- `/path/to/existing-file.tsx`: what changed.
 
 ### What was installed
 

@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import type Stripe from "stripe";
+import { formatPrice } from "@/lib/format";
 import { stripe } from "@/lib/stripe";
 
 // The shape our page needs. Stripe's own objects have many more fields.
@@ -9,6 +10,7 @@ export type Product = {
   description: string | null;
   priceId: string;
   amount: number; // in cents: 500 means $5.00
+  currency: string; // e.g. "usd"
   formattedPrice: string; // e.g. "$5.00"
 };
 
@@ -42,18 +44,11 @@ export async function getProducts(): Promise<Product[]> {
       description: product.description,
       priceId: price.id,
       amount: price.unit_amount,
+      currency: price.currency,
       formattedPrice: formatPrice(price.unit_amount, price.currency),
     });
   }
 
   // Cheapest first.
   return products.sort((a, b) => a.amount - b.amount);
-}
-
-// Turns Stripe's cents into text: formatPrice(1200, "usd") gives "$12.00".
-export function formatPrice(amountInCents: number, currency: string): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-  }).format(amountInCents / 100);
 }
